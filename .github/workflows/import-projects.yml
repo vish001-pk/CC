@@ -1,0 +1,45 @@
+name: Import CC projects
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import-projects:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy tracked project files
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          import_repo() {
+            local dest="$1" source="$2" commit
+            git clone --depth 1 --no-tags "https://github.com/vish001-pk/$source.git" "$tmp/$source"
+            mkdir -p "$dest"
+            git -C "$tmp/$source" archive HEAD | tar -xf - -C "$dest"
+            commit="$(git -C "$tmp/$source" rev-parse HEAD)"
+            printf "# Source repository\n\n- Repository: https://github.com/vish001-pk/%s\n- Commit: %s\n" "$source" "$commit" > "$dest/.source-repository.md"
+          }
+          import_repo 'Risk-Aware-Replica-Placement' 'risk-aware-replica-placement'
+          import_repo 'Campus-Connect' 'Campus-connect'
+          mkdir -p Certifications
+          printf "# Certifications\n\nProfessional training and course completion certificates.\n" > Certifications/README.md
+          if ! grep -Fq '## Projects and certifications' README.md; then
+            cat >> README.md <<'README'
+          
+          ## Projects and certifications
+          
+          - [Risk-Aware Replica Placement](./Risk-Aware-Replica-Placement/) — [source repository](https://github.com/vish001-pk/risk-aware-replica-placement) and [upstream repository](https://github.com/Aaditya2406/risk-aware-replica-placement).
+          - [Campus Connect](./Campus-Connect/) — [source repository](https://github.com/vish001-pk/Campus-connect) and [upstream repository](https://github.com/Aaditya2406/Campus-connect).
+          - [Certifications](./Certifications/)
+          README
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Consolidate CC projects and prepare certifications folder"
+            git push origin HEAD:main
+          fi
