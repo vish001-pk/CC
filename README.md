@@ -15,3 +15,9 @@ Consolidated snapshots of lab repositories. Existing repositories retain their o
 **Notes:** Experiment 5 is a renamed copy of Experiment 2, not a distinct experiment. Legacy-Experiment-1 is the earlier Cloud-computing-lab repository. No separate CC evaluation repository was identified.
 
 Each folder includes source repository and commit information. Source repositories and their original upstream attribution are retained.
+
+## Projects and certifications
+
+- [Risk-Aware Replica Placement](./Risk-Aware-Replica-Placement/) — [source repository](https://github.com/vish001-pk/risk-aware-replica-placement) and [upstream repository](https://github.com/Aaditya2406/risk-aware-replica-placement).
+- [Campus Connect](./Campus-Connect/) — [source repository](https://github.com/vish001-pk/Campus-connect) and [upstream repository](https://github.com/Aaditya2406/Campus-connect).
+- [Certifications](./Certifications/)
